@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #1a1a1a; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1080px);
+    grid-auto-rows: 1440px;
+    gap: 16px;
+    padding: 16px;
+    width: max-content;
+  }
+  .cell { position: relative; }
+  .cell img { width: 1080px; height: 1440px; display: block; }
+  .cell .tag {
+    position: absolute; left: 24px; top: 24px;
+    font-family: "IBM Plex Mono", monospace; font-size: 28px;
+    letter-spacing: .12em; color: #16251b;
+    background: rgba(245,241,232,.85); padding: 8px 16px; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="cell"><span class="tag">01 · 封面</span><img src="output/xhs-01.png"></div>
+    <div class="cell"><span class="tag">02 · 移动端</span><img src="output/xhs-02.png"></div>
+    <div class="cell"><span class="tag">03 · 视觉</span><img src="output/xhs-03.png"></div>
+    <div class="cell"><span class="tag">04 · 引擎</span><img src="output/xhs-04.png"></div>
+    <div class="cell"><span class="tag">05 · 向量</span><img src="output/xhs-05.png"></div>
+    <div class="cell"><span class="tag">06 · 作家库</span><img src="output/xhs-06.png"></div>
+  </div>
+</body>
+</html>
