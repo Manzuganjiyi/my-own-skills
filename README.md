@@ -15,11 +15,10 @@ guizang-v12/
 ├── montage-render.cjs    # 渲染总览 → output/_montage.png
 ├── assets/               # 5 张插画(illust-02..06.png) + magazine-bg-webgl.js
 ├── xhs-copy.md           # 配套小红书发布文案（用户的发布语气）
-├── skills/               # 本工作流用到的全部技能（已打包，见下方"技能"）
+├── skills/               # 本工作流用到的通用组件技能（已打包，见下方"技能"）
 │   ├── guizang-social-card-skill/   # 卡片模板（forest-ink）
 │   ├── ian-xiaohei-illustrations/  # 小黑插画
-│   ├── baoyu-xhs/  dbskill/  humanizer-zh/   # 文案三件套
-│   └── biedazi-xhs-card-workflow/   # ⭐ 编排工作流 skill（自动调用顺序 + 5 段插画 brief）
+│   └── baoyu-xhs/  dbskill/  humanizer-zh/   # 文案三件套
 └── output/               # 渲染产物（已被 .gitignore 排除，可重新生成）
 ```
 
@@ -28,17 +27,20 @@ guizang-v12/
 
 ## 技能（已打包在 skills/）
 
-本仓库把工作流依赖的技能一并提交了，`skills/` 含 5 个组件技能 + 1 个编排技能：
+本仓库把工作流依赖的**通用组件技能**一并提交了，`skills/` 含 5 个：
 
-- **组件技能**：`guizang-social-card-skill`（卡片模板）、`ian-xiaohei-illustrations`（小黑插画）、`baoyu-xhs` / `dbskill` / `humanizer-zh`（文案）。
-- **编排技能 `biedazi-xhs-card-workflow`**：固化了「排版 → 同色系插画 → 渲染校验 → 文案」的完整自动调用顺序，并内嵌 5 段可直接复用的森林墨插画 brief 与渲染命令。换设备后让 AI 加载它即可跑全套。
+- `guizang-social-card-skill`（卡片模板，forest-ink 编辑风）
+- `ian-xiaohei-illustrations`（小黑插画）
+- `baoyu-xhs` / `dbskill` / `humanizer-zh`（小红书文案：结构 / 认知劫持钩子 / 去 AI 味）
+
+> 这些技能本身是通用的，可跨项目复用。本次「笔搭子」的具体卡片结构、插画 brief、04/05 改法属于**项目内容**，已固化在本仓库的 `index.html` 与 `xhs-copy.md` 里，不单独抽成"技能"。
 
 **新设备启用技能（只需一次）：**
 ```bash
 cp -r skills/* ~/.workbuddy/skills/          # 用户级（跨项目可用）
 # 或 cp -r skills/* <项目>/.workbuddy/skills/  # 项目级
 ```
-复制后重启 WorkBuddy，技能即可被加载；之后对 AI 说"用 biedazi-xhs-card-workflow 工作流"即触发。
+复制后重启 WorkBuddy，即可在对话中加载这些技能（例如"用 guizang-social-card-skill 出森林墨卡片""用 humanizer-zh 改文案"）。
 
 > ⚠️ 许可证：技能（尤其 `guizang-social-card-skill` 含 COMMERCIAL_LICENSING / LICENSE）多为作者保留权利，**本仓库建议保持 PRIVATE**，仅你自己多设备复用；若要公开分发请先核对各 skill 目录内的 LICENSE。
 
