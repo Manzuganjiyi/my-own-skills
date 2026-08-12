@@ -15,17 +15,39 @@ guizang-v12/
 ├── montage-render.cjs    # 渲染总览 → output/_montage.png
 ├── assets/               # 5 张插画(illust-02..06.png) + magazine-bg-webgl.js
 ├── xhs-copy.md           # 配套小红书发布文案（用户的发布语气）
+├── skills/               # 本工作流用到的全部技能（已打包，见下方"技能"）
+│   ├── guizang-social-card-skill/   # 卡片模板（forest-ink）
+│   ├── ian-xiaohei-illustrations/  # 小黑插画
+│   ├── baoyu-xhs/  dbskill/  humanizer-zh/   # 文案三件套
+│   └── biedazi-xhs-card-workflow/   # ⭐ 编排工作流 skill（自动调用顺序 + 5 段插画 brief）
 └── output/               # 渲染产物（已被 .gitignore 排除，可重新生成）
 ```
 
 > 5 张插画已提交进 `assets/`，换设备无需重新生成。
 > 保底基线（无插画干净版）在同级 `guizang-v12-baseline/`，未纳入本仓库，需要时另行复制。
 
+## 技能（已打包在 skills/）
+
+本仓库把工作流依赖的技能一并提交了，`skills/` 含 5 个组件技能 + 1 个编排技能：
+
+- **组件技能**：`guizang-social-card-skill`（卡片模板）、`ian-xiaohei-illustrations`（小黑插画）、`baoyu-xhs` / `dbskill` / `humanizer-zh`（文案）。
+- **编排技能 `biedazi-xhs-card-workflow`**：固化了「排版 → 同色系插画 → 渲染校验 → 文案」的完整自动调用顺序，并内嵌 5 段可直接复用的森林墨插画 brief 与渲染命令。换设备后让 AI 加载它即可跑全套。
+
+**新设备启用技能（只需一次）：**
+```bash
+cp -r skills/* ~/.workbuddy/skills/          # 用户级（跨项目可用）
+# 或 cp -r skills/* <项目>/.workbuddy/skills/  # 项目级
+```
+复制后重启 WorkBuddy，技能即可被加载；之后对 AI 说"用 biedazi-xhs-card-workflow 工作流"即触发。
+
+> ⚠️ 许可证：技能（尤其 `guizang-social-card-skill` 含 COMMERCIAL_LICENSING / LICENSE）多为作者保留权利，**本仓库建议保持 PRIVATE**，仅你自己多设备复用；若要公开分发请先核对各 skill 目录内的 LICENSE。
+
 ## 环境要求
 
 - Node 18+（含 npm）。用 WorkBuddy 托管的 Node 亦可。
 - 联网（首屏字体从 Google Fonts 加载；如需纯离线，见下方"离线字体"）。
 - 渲染用 Playwright（Chromium）。
+- 重画插画 / 重写字案需要 AI 侧技能 + ImageGen（即上面的 skills/ + WorkBuddy 内置工具）。
 
 ## 快速开始
 
