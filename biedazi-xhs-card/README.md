@@ -6,7 +6,7 @@
 ## 目录结构
 
 ```
-guizang-v12/
+biedazi-xhs-card/                # 本仓库的子目录（my-own-skills 收集技能时，本套作为其一）
 ├── index.html            # 6 张卡片（自包含 HTML+CSS，仅字体走 Google Fonts CDN）
 ├── render.cjs            # 渲染 6 页 → output/xhs-01..06.png
 ├── overflow-check.cjs    # 检测每页是否溢出/裁切（JSON 报告）
@@ -54,6 +54,9 @@ cp -r skills/* ~/.workbuddy/skills/          # 用户级（跨项目可用）
 ## 快速开始
 
 ```bash
+# 0. 进入本子目录（克隆进 my-own-skills 后，所有命令都在这里跑）
+cd biedazi-xhs-card
+
 # 1. 安装渲染依赖（只需一次）
 npm install playwright
 npx playwright install chromium
